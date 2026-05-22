@@ -540,15 +540,10 @@ function loadQ(){
   const imgWrap=document.getElementById('q-img-wrap');
   imgWrap.innerHTML=q.img&&IMG_MAP[q.img]?`<img src="${IMG_MAP[q.img]}" class="qimg" alt="題目圖片">`:'';
   const opts=document.getElementById('options');opts.innerHTML='';
-  // 打亂選項順序，但記住正確答案的新位置
-  const idxArr=[0,1,2,3];
-  for(let i=3;i>0;i--){const j=0|Math.random()*(i+1);[idxArr[i],idxArr[j]]=[idxArr[j],idxArr[i]];}
-  const shuffledOpts=idxArr.map(i=>q.opts[i]);
-  const newAns=idxArr.indexOf(q.ans);
   ['A','B','C','D'].forEach((l,i)=>{
     const b=document.createElement('button');b.className='opt';
-    b.innerHTML=`<span class="oletter">${l}</span>${shuffledOpts[i]}`;
-    b.onclick=()=>pick(i,newAns);
+    b.innerHTML=`<span class="oletter">${l}</span>${q.opts[i]}`;
+    b.onclick=()=>pick(i,q.ans);
     opts.appendChild(b);
   });
 }
