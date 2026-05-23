@@ -703,20 +703,16 @@ function launchConfetti(){
 }
 function buildResultScreen(pass){
   const speechWrap = document.getElementById('result-speech-wrap');
-  const alreadyEl  = document.getElementById('already-used-notice');
-  if(!alreadyEl) return;
 
   let speech = '';
   if(pass && hasWon){
-    // already-used-notice removed
     speech = '折價券只能領一次喔～但榕仔還是替你拍手！👏';
   } else if(pass){
-    // already-used-notice removed
     speech = '可以出示此頁面去服務台兌換折價券哦～ 🎁';
   } else {
-    // already-used-notice removed
     speech = '好可惜！請再玩一遍或去吃一串團子緩解心情～ 🍡';
   }
+
   if(speechWrap){
     speechWrap.innerHTML = `<div class="result-speech-bubble"><strong>榕仔說：</strong>「${speech}」</div>`;
   }
